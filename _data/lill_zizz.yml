@@ -1,0 +1,66 @@
+sv:
+  label: Automation – från plan till verklighet
+  title: Tänk framåt. Agera snabbt.
+  intro: Zizzla lär er anläggning att navigera på en föränderlig elmarknad. Genom att kombinera optimering, marknadskunskap och lokal anläggningsstyrning omsätter vi planerna till faktisk drift – med produktionsbehov och driftgränser i fokus.
+  film: "Möt er nya energikollega: Lill-Zizz."
+  play: Spela filmen
+  silent: Film utan ljud
+  enlarge: Förstora bilden
+  cards:
+    - image: training
+      alt: Lill-Zizz lär sig anläggningens driftgränser och produktionskrav.
+      title: Först anläggningen. Sedan marknaden.
+      text: Vi anpassar optimeringen efter anläggningens produktionsbehov, tekniska begränsningar och samspel med övriga resurser.
+    - image: price-dodge
+      alt: Lill-Zizz duckar under en röd pristopp medan effekten minskar.
+      title: Undvik pristopparna.
+      text: Planera produktionen i förväg och flytta elförbrukningen till mer lönsamma timmar när anläggningens förutsättningar tillåter det.
+    - image: mfrr-down
+      alt: Lill-Zizz ökar elpannans effekt vid nedreglering på mFRR-marknaden.
+      title: Tjäna på flexibiliteten.
+      text: Öka eller minska effekten när elsystemet behöver det och skapa nya intäktsmöjligheter på stödtjänstemarknaderna.
+    - image: reflexes
+      alt: Lill-Zizz justerar körplanen och skickar ett nytt börvärde till elpannan.
+      title: En plan. Och snabba reflexer.
+      text: När marknadssignaler eller driftförutsättningar ändras uppdateras körplanerna och överförs automatiskt till anläggningens styrsystem.
+  integration: Från körplan till styrsystem
+  control: Zizzla väger samman elpriser, prognoser och produktionsbehov i en körplan. Vid en aktivering kan Zizzla skicka ett nytt börvärde till anläggningens befintliga styrsystem. Deltagande i en stödtjänst kräver att Zizzla har stöd för tjänsten och att anläggningen är förkvalificerad för den.
+  example: Exempel på signalväg
+  flow: [Zizzla, Lokal server, Industriell gateway, PLC, Anläggning]
+  local: Vi anpassar anslutningen efter er utrustning. I exemplet tar den lokala styrenheten (PLC) emot börvärdet via en server och en industriell gateway. Produktionsbehov, driftgränser och lokala säkerhetsfunktioner har alltid företräde.
+  question: Vill ni också träna upp er anläggning med Lill-Zizz?
+  closing: Vi hjälper er hela vägen – från att identifiera potentialen och förkvalificera anläggningen för relevanta stödtjänster till automatiserad budgivning, optimering och drift.
+  contact: Undersök potentialen i er anläggning.
+en:
+  label: Automation – from plan to practice
+  title: Think ahead. Act fast.
+  intro: Zizzla teaches your plant to navigate a changing electricity market. We combine optimisation, market expertise and local control to put plans into action while respecting production needs and operating limits.
+  film: "Meet your new energy colleague: Lill-Zizz."
+  play: Play film in Swedish
+  silent: Silent film in Swedish
+  enlarge: Enlarge image
+  cards:
+    - image: training
+      alt: Lill-Zizz learns the plant’s operating limits and production requirements.
+      title: Plant first. Market second.
+      text: We tailor optimisation to production needs, technical constraints and interactions with other assets.
+    - image: price-dodge
+      alt: Lill-Zizz ducks under a red price spike as power consumption falls.
+      title: Avoid price spikes.
+      text: Plan production ahead and shift electricity use to more profitable hours when operating conditions allow.
+    - image: mfrr-down
+      alt: Lill-Zizz increases electric boiler consumption for downward mFRR regulation.
+      title: Earn from flexibility.
+      text: Adjust power when the grid needs it and unlock potential revenue from ancillary services.
+    - image: reflexes
+      alt: Lill-Zizz updates the schedule and sends a new setpoint to the electric boiler.
+      title: One plan. Quick reflexes.
+      text: When market signals or operating conditions change, schedules update automatically and reach your control system.
+  integration: From schedule to control system
+  control: Zizzla combines electricity prices, forecasts and production needs into a schedule. On activation, Zizzla can send a new setpoint to your existing control system. Participation requires Zizzla support and plant prequalification for the relevant service.
+  example: Example signal path
+  flow: [Zizzla, Local server, Industrial gateway, PLC, Plant]
+  local: We adapt the connection to your equipment. In this example, a local controller (PLC) receives the setpoint via a server and industrial gateway. Production needs, operating limits and local safety functions always take priority.
+  question: Ready to train your plant with Lill-Zizz?
+  closing: We help you assess potential, prequalify your plant for relevant ancillary services and automate bidding, optimisation and operation.
+  contact: Explore your plant’s potential.

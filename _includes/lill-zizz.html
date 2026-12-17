@@ -1,0 +1,67 @@
+{% assign language = page.lang | default: 'sv' | split: '-' | first %}
+{% unless language == 'en' %}{% assign language = 'sv' %}{% endunless %}
+{% assign copy = site.data.lill_zizz[language] %}
+{% assign movie = '/assets/videos/lill-zizz/Zizzla_Market_Moves_SV_v4.mp4' %}
+{% assign with_sound = site.static_files | where: 'path', movie | first %}
+{% unless with_sound %}
+  {% assign movie = '/assets/video/lill-zizz/Zizzla_Market_Moves_SV_v4_silent.mp4' %}
+{% endunless %}
+<section lang="{{ language }}" aria-labelledby="lill-title" class="mt-10 rounded-2xl bg-[#091327] px-4 py-10 text-white sm:px-8 lg:p-12">
+  <header class="mx-auto max-w-3xl text-center">
+    <p class="text-xs font-bold uppercase tracking-[0.15em] text-spring">{{ copy.label }}</p>
+    <h4 id="lill-title" class="mt-4 text-3xl font-black tracking-tight sm:text-5xl">{{ copy.title }}</h4>
+    <p class="mt-5 leading-7 text-white/80 sm:text-lg">{{ copy.intro }}</p>
+  </header>
+  <div class="mx-auto mt-10 max-w-4xl text-center">
+    <h5 class="text-xl font-bold sm:text-2xl">{{ copy.film }}</h5>
+    <div class="relative mt-5 overflow-hidden rounded-xl border border-spring/30">
+      <video id="lill-film" class="block aspect-video w-full object-contain" width="1600" height="900" playsinline controls preload="none" aria-label="{{ copy.play }}" poster="{{ '/assets/images/lill-zizz/poster-sv.webp' | relative_url }}" src="{{ movie | relative_url }}"></video>
+      <button hidden type="button" aria-controls="lill-film" aria-label="{{ copy.play }}" class="absolute left-1/2 top-1/2 size-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-spring text-2xl text-navy shadow-lg hover:bg-yellow sm:size-20">▶</button>
+    </div>
+    {% unless with_sound %}<p class="mt-2 text-sm text-white/70">{{ copy.silent }}</p>{% endunless %}
+  </div>
+  <div class="mt-10 grid gap-6 md:grid-cols-2">
+    {% for card in copy.cards %}
+    {% assign src = '/assets/images/lill-zizz/' | append: card.image | append: '-' | append: language | append: '.webp' | relative_url %}
+    <article class="min-w-0 overflow-hidden rounded-xl border border-white/15 bg-white/5">
+      <a href="{{ src }}" class="block text-right text-sm text-spring hover:underline focus-visible:outline-offset-[-3px]" aria-label="{{ copy.enlarge }} – {{ card.title }}">
+        <img src="{{ src }}" width="1600" height="900" loading="lazy" decoding="async" alt="{{ card.alt }}" class="h-auto w-full object-contain">
+        <span class="inline-block px-4 pt-3">{{ copy.enlarge }} ↗</span>
+      </a>
+      <div class="px-4 pb-6 pt-3 sm:px-6">
+        <h5 class="text-xl font-bold">{{ card.title }}</h5>
+        <p class="mt-2 leading-7 text-white/80">{{ card.text }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="mt-12 border-t border-white/15 pt-10">
+    <h5 class="text-2xl font-bold">{{ copy.integration }}</h5>
+    <p class="mt-4 max-w-3xl leading-7 text-white/80">{{ copy.control }}</p>
+    <p class="mt-6 text-sm font-bold text-spring">{{ copy.example }}</p>
+    <ol class="my-4 flex flex-col items-center justify-between gap-2 rounded-xl bg-white/5 p-4 text-center font-bold lg:flex-row">
+      {% for node in copy.flow %}
+      <li class="flex flex-col items-center gap-2 lg:flex-row lg:gap-4">{% unless forloop.first %}<span aria-hidden="true" class="rotate-90 text-spring lg:rotate-0">→</span>{% endunless %}{{ node }}</li>
+      {% endfor %}
+    </ol>
+    <p class="max-w-3xl leading-7 text-white/80">{{ copy.local }}</p>
+  </div>
+  <div class="mt-10 border-t border-spring/30 pt-10 text-center">
+    <h5 class="mx-auto max-w-2xl text-2xl font-bold sm:text-3xl">{{ copy.question }}</h5>
+    <p class="mx-auto mt-4 max-w-2xl leading-7 text-white/80">{{ copy.closing }}</p>
+    <a href="mailto:{{ site.email }}" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog" class="mt-6 inline-flex rounded-full bg-spring px-6 py-3 font-bold text-navy hover:opacity-90 focus-visible:outline-spring">{{ copy.contact }}</a>
+  </div>
+</section>
+<script>
+(() => {
+  const film = document.getElementById('lill-film');
+  const play = film.nextElementSibling;
+  play.hidden = false;
+  film.addEventListener('play', () => { play.hidden = true; });
+  play.addEventListener('click', () => {
+    film.muted = false;
+    film.focus();
+    film.play().catch(() => { play.hidden = false; });
+  });
+})();
+</script>

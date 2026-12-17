@@ -71,6 +71,9 @@ description: Zizzla samlar prognoser, optimering, budgivning, styrning och uppf√
         </div>
         <div class="min-w-0 lg:col-span-3">{% include service-visual.html service=service %}</div>
       </div>
+      {% if service.id == 'fjarrstyrning' %}
+        {% include lill-zizz.html %}
+      {% endif %}
     </section>
     {% endfor %}
   </section>
@@ -110,11 +113,10 @@ description: Zizzla samlar prognoser, optimering, budgivning, styrning och uppf√
     });
     panels.forEach(panel => {
       panel.hidden = panel.dataset.serviceContent !== choice.dataset.serviceChoice;
-      const video = panel.querySelector('video');
-      if (video) {
+      panel.querySelectorAll('video').forEach(video => {
         if (panel.hidden) video.pause();
-        else if (!reducedMotion.matches) video.play().catch(() => {});
-      }
+        else if (video.loop && !reducedMotion.matches) video.play().catch(() => {});
+      });
     });
   };
   systemLinks.forEach(link => {
