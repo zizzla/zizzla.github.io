@@ -1,5 +1,6 @@
 source "https://rubygems.org"
 gem 'jekyll', '~> 4.4', '>= 4.4.1'
+gem 'bigdecimal' # Required by Liquid on Ruby 3.4+
 
 # Ruby 3 no longer includes webrick, which is used for jekyll serve
 gem 'webrick', '~> 1.9', '>= 1.9.1', group: :development
